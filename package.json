@@ -1,0 +1,63 @@
+{
+  "name": "competitor-map-crm",
+  "version": "0.4.3",
+  "private": true,
+  "description": "Local desktop CRM for competitor map analysis",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --publish never"
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "sql.js": "^1.12.0",
+    "leaflet": "latest"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "wait-on": "latest",
+    "electron-builder": "latest",
+    "electron": "latest",
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest"
+  },
+  "build": {
+    "appId": "com.local.competitormapcrm",
+    "productName": "Карта конкурентов CRM",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "artifactName": "Competitor-Map-CRM-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Карта конкурентов CRM"
+    }
+  },
+  "author": "Qanycom"
+}
